@@ -6,6 +6,8 @@
 
 > Your agent keeps suggesting heavy stacks on an 8GB laptop? `reverse-stackrecon` detects the rig, reads the project, and steers to the right choice.
 
+![reverse-stackrecon demo](docs/demo/reverse-stackrecon-demo.gif)
+
 ## Why
 
 AI agents are great at writing code, but they often ignore the machine running it. The result: slow builds, OOM errors, wrong framework picks, and painful rewrites.

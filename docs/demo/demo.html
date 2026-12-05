@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>reverse-stackrecon demo</title>
+  <style>
+    :root {
+      --bg: #0f1115; --panel: #151922; --border: #2a3140; --text: #d7dde7; --muted: #8b93a3;
+      --green: #7ee787; --yellow: #f2cc60; --red: #ff7b72; --blue: #79c0ff; --accent: #a5d6ff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0b0d12; color: var(--text); font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; }
+    .wrap { padding: 28px; width: 1200px; height: 720px; }
+    .window { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.45); height: 100%; }
+    .titlebar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--border); background: #111520; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .r { background: #ff5f57; } .y { background: #febc2e; } .g { background: #28c840; }
+    .title { margin-left: 10px; color: var(--muted); font-size: 14px; }
+    .content { padding: 28px 30px; font-size: 20px; line-height: 1.7; }
+    .prompt { color: #9ad1a3; }
+    .cmd { color: #f0f3f7; }
+    .muted { color: var(--muted); }
+    .blue { color: var(--blue); }
+    .green { color: var(--green); }
+    .yellow { color: var(--yellow); }
+    .red { color: var(--red); }
+    .accent { color: var(--accent); }
+    .block { margin-top: 18px; }
+    .label { color: var(--muted); }
+    .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: rgba(242,204,96,.12); border: 1px solid rgba(242,204,96,.35); color: var(--yellow); font-weight: 700; }
+    .k { color: #c9d1d9; }
+    .spacer { height: 10px; }
+    .small { font-size: 17px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="window">
+      <div class="titlebar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="title">terminal — reverse-stackrecon</span>
+      </div>
+      <div class="content" id="screen"></div>
+    </div>
+  </div>
+<script>
+const frames = {
+  1: `
+<div><span class="prompt">~/my-react-app</span> <span class="muted">$</span> <span class="cmd">npx reverse-stackrecon doctor --project .</span></div>
+<div class="block muted">Scanning system and project (read-only)...</div>
+<div class="block"><span class="blue">Rig Profile</span>
+  <div><span class="label">OS:</span> <span class="k">Windows 11 (64-bit)</span></div>
+  <div><span class="label">CPU:</span> <span class="k">4 cores / 8 threads</span></div>
+  <div><span class="label">RAM:</span> <span class="k">8 GB total / 1.6 GB free</span></div>
+  <div><span class="label">Disk:</span> <span class="k">HDD, 25 GB free</span></div>
+  <div><span class="label">GPU:</span> <span class="k">Integrated</span></div>
+  <div><span class="label">Runtimes:</span> <span class="k">Node 20.11, npm 10.2</span></div>
+</div>
+<div class="block"><span class="blue">Project Profile</span>
+  <div><span class="label">Detected:</span> <span class="k">React 18 + Create React App (webpack)</span></div>
+  <div><span class="label">Build/dev:</span> <span class="k">npm start / npm run build</span></div>
+  <div><span class="label">Signals:</span> <span class="k">heavy dev deps, large icon pack, full lodash</span></div>
+</div>
+`,
+  2: `
+<div><span class="prompt">~/my-react-app</span> <span class="muted">$</span> <span class="cmd">npx reverse-stackrecon doctor --project .</span></div>
+<div class="block"><span class="blue">Fit Score</span>  <span class="pill">YELLOW</span></div>
+<div class="block"><span class="label">Reason:</span> <span class="k">React is fine, but CRA/webpack dev loop is memory-heavy for 8GB + HDD.</span></div>
+<div class="block"><span class="blue">Recommendation</span>
+  <div><span class="label">Mode:</span> <span class="green">TUNE</span> <span class="muted">(incremental, no rewrite)</span></div>
+  <div><span class="label">Primary:</span> <span class="k">Keep React. Move tooling to Vite + SWC/esbuild.</span></div>
+  <div><span class="label">Why:</span> <span class="k">Same app, lower dev memory/CPU cost on this machine.</span></div>
+  <div><span class="label">Risk:</span> <span class="k">Config migration; verify build scripts.</span></div>
+  <div><span class="label">Not for:</span> <span class="k">Webpack-only plugins with no Vite equivalent and no migration time.</span></div>
+</div>
+`,
+  3: `
+<div><span class="prompt">~/my-react-app</span> <span class="muted">$</span> <span class="cmd">npx reverse-stackrecon doctor --project .</span></div>
+<div class="block"><span class="blue">Next steps</span> <span class="muted">(permission required)</span>
+  <div><span class="green">1.</span> <span class="k">Read-only audit of heavy deps and scripts</span></div>
+  <div><span class="green">2.</span> <span class="k">Propose CRA → Vite migration plan (no file changes yet)</span></div>
+  <div><span class="green">3.</span> <span class="k">After approval: apply config changes and verify build</span></div>
+</div>
+<div class="block"><span class="blue">Error format</span>
+  <div><span class="label">Symptom:</span> <span class="k">JS heap out of memory during dev</span></div>
+  <div><span class="label">Cause:</span> <span class="k">Large bundle graph + 8GB RAM limit</span></div>
+  <div><span class="label">Fix:</span> <span class="k">trim heavy deps + migrate tooling; temp NODE_OPTIONS as bridge</span></div>
+  <div><span class="label">Why:</span> <span class="k">reduces peak memory; durable fix, not a mask</span></div>
+</div>
+<div class="block small">No changes applied. Waiting for user confirmation.</div>
+`
+};
+const p = new URLSearchParams(location.search);
+const f = p.get('frame') || '1';
+document.getElementById('screen').innerHTML = frames[f] || frames['1'];
+</script>
+</body>
+</html>
