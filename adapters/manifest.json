@@ -1,6 +1,6 @@
 {
   "name": "reverse-stackrecon",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "canonical": {
     "skill": "SKILL.md",
     "references": ["references/stack-rules.md", "references/migration-playbook.md"]
@@ -84,3 +84,4 @@
     "The npx skills ecosystem (vercel-labs/skills) can install this skill to 75+ agents when the repo follows Agent Skills layout."
   ]
 }
+

@@ -60,6 +60,28 @@ function listTools() {
   console.log('\nTip: use .agents/skills/reverse-stackrecon/ as universal fallback.');
 }
 
+function summarizeProject(signals) {
+  if (!signals || typeof signals !== 'object') return [];
+  const lines = [];
+  if (signals.js) {
+    const js = signals.js;
+    const fw = (js.frameworks && js.frameworks.length) ? js.frameworks.join(', ') : 'none detected';
+    const tools = (js.buildTools && js.buildTools.length) ? js.buildTools.join(', ') : 'none detected';
+    const versions = js.keyVersions ? Object.entries(js.keyVersions).map(([k,v]) => `${k}@${v}`).join(', ') : '';
+    lines.push(`- Stack: ${fw}`);
+    lines.push(`- Build tools: ${tools}`);
+    lines.push(`- Package manager: ${signals.packageManager || 'unknown'}`);
+    lines.push(`- Deps: ${js.depsCount ?? 0} deps, ${js.devDepsCount ?? 0} devDeps${versions ? ` (${versions})` : ''}`);
+  } else if (signals.python) {
+    lines.push(`- Stack: Python (${[signals.python.pyproject && 'pyproject', signals.python.requirements && 'requirements'].filter(Boolean).join(', ')})`);
+  } else {
+    lines.push('- Stack: no JS/Python project detected');
+  }
+  for (const w of (signals.warnings || [])) lines.push(`- Warning: ${w}`);
+  for (const h of (signals.hints || [])) lines.push(`- Hint: ${h}`);
+  return lines;
+}
+
 function runDoctor(projectPath) {
   const isWin = process.platform === 'win32';
   const script = isWin
@@ -80,7 +102,15 @@ function runDoctor(projectPath) {
   console.log(`\n## Project`);
   const detect = path.join(ROOT, 'scripts', 'detect-project.mjs');
   const r2 = spawnSync(process.execPath, [detect, projectPath || process.cwd()], { encoding: 'utf8' });
-  process.stdout.write(r2.stdout || '');
+  const raw = (r2.stdout || '').trim();
+  let parsed = null;
+  try { parsed = JSON.parse(raw); } catch {}
+  if (parsed) {
+    console.log('Summary:');
+    for (const line of summarizeProject(parsed)) console.log(line);
+    console.log('\nRaw JSON:');
+  }
+  console.log(raw);
   if (r2.stderr) process.stderr.write(r2.stderr);
   console.log(`\n(Feed this report to your agent with the reverse-stackrecon skill for a Fit Score recommendation.)`);
 }

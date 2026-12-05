@@ -1,6 +1,6 @@
 {
   "name": "reverse-stackrecon",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reverse-engineer your rig and project constraints to recommend the right stack. Agent Skill + installer.",
   "license": "MIT",
   "type": "module",
@@ -36,3 +36,4 @@
     "developer-tools"
   ]
 }
+
