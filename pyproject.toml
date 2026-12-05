@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reverse-stackrecon"
+version = "0.1.0"
+description = "Reverse-engineer your rig and project constraints to recommend the right stack. Agent Skill + installer."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "reverse-stackrecon contributors" }]
+keywords = ["agent-skill", "skills", "stack", "reverse-engineering", "developer-tools"]
+
+[project.scripts]
+reverse-stackrecon = "reverse_stackrecon.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,86 @@
+{
+  "name": "reverse-stackrecon",
+  "version": "0.1.0",
+  "canonical": {
+    "skill": "SKILL.md",
+    "references": ["references/stack-rules.md", "references/migration-playbook.md"]
+  },
+  "defaults": {
+    "installMode": "symlink-or-copy",
+    "dryRunDefault": true,
+    "overwrite": "prompt",
+    "backup": true
+  },
+  "bridges": [
+    {
+      "id": "agents-md",
+      "format": "bridge",
+      "projectTargets": ["AGENTS.md"],
+      "note": "Append a managed section pointing to reverse-stackrecon. Never overwrite unrelated content."
+    },
+    {
+      "id": "github-copilot-instructions",
+      "format": "bridge",
+      "projectTargets": [".github/copilot-instructions.md"],
+      "note": "Add a short pointer to .github/skills/reverse-stackrecon or .agents/skills/reverse-stackrecon."
+    },
+    {
+      "id": "continue-rules",
+      "format": "rule",
+      "projectTargets": [".continue/rules/reverse-stackrecon.md"],
+      "globalTargets": ["~/.continue/rules/reverse-stackrecon.md"]
+    },
+    {
+      "id": "jetbrains-ai-rules",
+      "format": "rule",
+      "projectTargets": [".aiassistant/rules/reverse-stackrecon.md"],
+      "note": "JetBrains AI Assistant project rules."
+    },
+    {
+      "id": "aider-conventions",
+      "format": "bridge",
+      "projectTargets": ["CONVENTIONS.md"],
+      "note": "Append a managed section; do not overwrite."
+    }
+  ],
+  "adapters": [
+    {"id":"agents-universal","format":"skill","projectTargets":[".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.config/agents/skills/reverse-stackrecon/"],"priority":0,"note":"Universal Agent Skills path."},
+    {"id":"opencode","format":"skill","projectTargets":[".opencode/skills/reverse-stackrecon/",".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.config/opencode/skills/reverse-stackrecon/","~/.agents/skills/reverse-stackrecon/"],"priority":1},
+    {"id":"claude-code","format":"skill","projectTargets":[".claude/skills/reverse-stackrecon/"],"globalTargets":["~/.claude/skills/reverse-stackrecon/"],"priority":1},
+    {"id":"codex","format":"skill","projectTargets":[".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.codex/skills/reverse-stackrecon/","~/.agents/skills/reverse-stackrecon/"],"priority":1},
+    {"id":"cursor","format":"skill","projectTargets":[".agents/skills/reverse-stackrecon/",".cursor/skills/reverse-stackrecon/"],"globalTargets":["~/.cursor/skills/reverse-stackrecon/"],"priority":1},
+    {"id":"github-copilot","format":"skill","projectTargets":[".github/skills/reverse-stackrecon/",".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.copilot/skills/reverse-stackrecon/"],"priority":1},
+    {"id":"gemini-cli","format":"skill","projectTargets":[".agents/skills/reverse-stackrecon/",".gemini/skills/reverse-stackrecon/"],"globalTargets":["~/.gemini/skills/reverse-stackrecon/"],"priority":1},
+    {"id":"windsurf","format":"skill","projectTargets":[".windsurf/skills/reverse-stackrecon/",".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.codeium/windsurf/skills/reverse-stackrecon/"],"priority":1},
+    {"id":"cline","format":"skill","projectTargets":[".cline/skills/reverse-stackrecon/",".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.cline/skills/reverse-stackrecon/"],"priority":1},
+    {"id":"roo","format":"skill","projectTargets":[".roo/skills/reverse-stackrecon/",".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.roo/skills/reverse-stackrecon/"],"priority":1},
+    {"id":"continue","format":"skill","projectTargets":[".continue/skills/reverse-stackrecon/",".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.continue/skills/reverse-stackrecon/"],"priority":1},
+    {"id":"kiro-cli","format":"skill","projectTargets":[".kiro/skills/reverse-stackrecon/"],"globalTargets":["~/.kiro/skills/reverse-stackrecon/"],"priority":1},
+    {"id":"junie","format":"skill","projectTargets":[".junie/skills/reverse-stackrecon/"],"globalTargets":["~/.junie/skills/reverse-stackrecon/"],"priority":1},
+    {"id":"openhands","format":"skill","projectTargets":[".openhands/skills/reverse-stackrecon/"],"globalTargets":["~/.openhands/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"zed","format":"skill","projectTargets":[".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.agents/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"warp","format":"skill","projectTargets":[".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.agents/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"amp","format":"skill","projectTargets":[".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.config/agents/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"antigravity","format":"skill","projectTargets":[".agents/skills/reverse-stackrecon/",".agent/skills/reverse-stackrecon/"],"globalTargets":["~/.gemini/antigravity/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"goose","format":"skill","projectTargets":[".goose/skills/reverse-stackrecon/",".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.config/goose/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"kimi-code-cli","format":"skill","projectTargets":[".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.agents/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"kilo","format":"skill","projectTargets":[".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.kilo/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"qwen-code","format":"skill","projectTargets":[".qwen/skills/reverse-stackrecon/",".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.qwen/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"trae","format":"skill","projectTargets":[".trae/skills/reverse-stackrecon/"],"globalTargets":["~/.trae/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"augment","format":"skill","projectTargets":[".augment/skills/reverse-stackrecon/"],"globalTargets":["~/.augment/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"droid","format":"skill","projectTargets":[".factory/skills/reverse-stackrecon/",".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.factory/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"openclaw","format":"skill","projectTargets":["skills/reverse-stackrecon/"],"globalTargets":["~/.openclaw/skills/reverse-stackrecon/"],"priority":2},
+    {"id":"command-code","format":"skill","projectTargets":[".commandcode/skills/reverse-stackrecon/"],"globalTargets":["~/.commandcode/skills/reverse-stackrecon/"],"priority":3},
+    {"id":"mistral-vibe","format":"skill","projectTargets":[".vibe/skills/reverse-stackrecon/"],"globalTargets":["~/.vibe/skills/reverse-stackrecon/"],"priority":3},
+    {"id":"crush","format":"skill","projectTargets":[".crush/skills/reverse-stackrecon/"],"globalTargets":["~/.config/crush/skills/reverse-stackrecon/"],"priority":3},
+    {"id":"zencoder","format":"skill","projectTargets":[".zencoder/skills/reverse-stackrecon/"],"globalTargets":["~/.zencoder/skills/reverse-stackrecon/"],"priority":3},
+    {"id":"pi","format":"skill","projectTargets":[".pi/skills/reverse-stackrecon/",".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.pi/agent/skills/reverse-stackrecon/"],"priority":3},
+    {"id":"qoder","format":"skill","projectTargets":[".qoder/skills/reverse-stackrecon/"],"globalTargets":["~/.qoder/skills/reverse-stackrecon/"],"priority":3},
+    {"id":"replit","format":"skill","projectTargets":[".agents/skills/reverse-stackrecon/"],"globalTargets":["~/.config/agents/skills/reverse-stackrecon/"],"priority":3}
+  ],
+  "notes": [
+    "This manifest is v0.1. It covers common Agent Skills clients and the universal .agents path.",
+    "For any tool not listed, install to .agents/skills/reverse-stackrecon/ as the best-effort fallback.",
+    "The npx skills ecosystem (vercel-labs/skills) can install this skill to 75+ agents when the repo follows Agent Skills layout."
+  ]
+}

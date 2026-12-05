@@ -1,0 +1,38 @@
+{
+  "name": "reverse-stackrecon",
+  "version": "0.1.0",
+  "description": "Reverse-engineer your rig and project constraints to recommend the right stack. Agent Skill + installer.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "reverse-stackrecon": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "SKILL.md",
+    "README.md",
+    "LICENSE",
+    "adapters/",
+    "references/",
+    "scripts/",
+    "examples/"
+  ],
+  "scripts": {
+    "test": "node --check bin/cli.mjs && node --check scripts/detect-project.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "agent-skill",
+    "skills",
+    "claude-code",
+    "opencode",
+    "codex",
+    "cursor",
+    "copilot",
+    "stack",
+    "reverse-engineering",
+    "developer-tools"
+  ]
+}
