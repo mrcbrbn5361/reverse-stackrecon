@@ -101,7 +101,7 @@ reverse-stackrecon/
 
 ## Status
 
-**v0.1 scaffold** — defining the skill, adapter map, and installer behavior. Contributions welcome (new adapters, stack rules, examples).
+**v0.1.1** — skill + adapter map + installer CLI working. `doctor` now prints a human-readable summary (stack, package manager, deps, warnings/hints) plus raw JSON. Contributions welcome (new adapters, stack rules, examples).
 
 ## Türkçe (kısa)
 
