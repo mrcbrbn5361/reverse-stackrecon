@@ -1,7 +1,7 @@
 # Publishing (v0.1)
 
 ## Before publish
-1. Replace `<owner>` placeholders in README with the real GitHub owner.
+1. Confirm README/docs use the real GitHub owner (`mrcbrbn5361`).
 2. Confirm package name availability (`reverse-stackrecon`) on npm and PyPI.
 3. Set git identity locally if needed:
    - `git config user.name "..."`
@@ -20,10 +20,11 @@
 
 ## Agent Skills ecosystem
 - Ensure `SKILL.md` is at repo root (or skill folder layout is compatible).
-- Test: `npx skills add <owner>/reverse-stackrecon`
+- Test: `npx skills add mrcbrbn5361/reverse-stackrecon`
 
 ## GitHub
 - Push repo
 - Add topics and a short description
 - Add demo GIF to README
 - Create v0.1.0 release notes
+

@@ -23,7 +23,7 @@ AI agents are great at writing code, but they often ignore the machine running i
 ### With the skills ecosystem (recommended, 75+ agents)
 
 ```bash
-npx skills add <owner>/reverse-stackrecon
+npx skills add mrcbrbn5361/reverse-stackrecon
 ```
 
 ### With the installer (auto-detects installed agents)
@@ -103,8 +103,9 @@ reverse-stackrecon/
 
 ## Türkçe (kısa)
 
-`reverse-stackrecon`, bilgisayarının özelliklerini ve projeni analiz edip sana uygun framework/araçları öneren bir Agent Skill’dir. Mevcut projeyi bozmadan, izin almadan işlem yapmadan, neden/bedel/alternatif açıklayarak yol gösterir. `npx skills add <owner>/reverse-stackrecon` ile 75+ uyumlu araca kurulabilir.
+`reverse-stackrecon`, bilgisayarının özelliklerini ve projeni analiz edip sana uygun framework/araçları öneren bir Agent Skill’dir. Mevcut projeyi bozmadan, izin almadan işlem yapmadan, neden/bedel/alternatif açıklayarak yol gösterir. `npx skills add mrcbrbn5361/reverse-stackrecon` ile 75+ uyumlu araca kurulabilir.
 
 ## License
 
 MIT
+
