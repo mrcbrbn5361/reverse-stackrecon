@@ -1,11 +1,12 @@
 {
   "name": "reverse-stackrecon",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Reverse-engineer your rig and project constraints to recommend the right stack. Agent Skill + installer.",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "reverse-stackrecon": "./bin/cli.mjs"
+    "reverse-stackrecon": "./bin/cli.mjs",
+    "reverse-stackrecon-mcp": "./bin/mcp.mjs"
   },
   "files": [
     "bin/",
@@ -33,7 +34,13 @@
     "copilot",
     "stack",
     "reverse-engineering",
-    "developer-tools"
-  ]
+    "developer-tools",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
 }
-

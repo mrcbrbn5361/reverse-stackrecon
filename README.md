@@ -20,6 +20,29 @@ AI agents are great at writing code, but they often ignore the machine running i
 - **Safe guidance** — explains *why*, *cost/risk*, *when not to choose it*
 - **No surprise changes** — never edits/installs/runs anything without your explicit confirmation
 
+## MCP Server
+
+`reverse-stackrecon` also ships as an MCP server (stdio), so MCP clients can call it directly.
+
+**Tools:** `get_rig_profile`, `detect_project`, `recommend_stack`
+
+```json
+{
+  "mcpServers": {
+    "reverse-stackrecon": {
+      "command": "npx",
+      "args": ["-y", "reverse-stackrecon", "mcp"]
+    }
+  }
+}
+```
+
+Or run directly:
+
+```bash
+reverse-stackrecon-mcp
+```
+
 ## Install
 
 ### With the skills ecosystem (recommended, 75+ agents)
@@ -101,7 +124,7 @@ reverse-stackrecon/
 
 ## Status
 
-**v0.1.1** — skill + adapter map + installer CLI working. `doctor` now prints a human-readable summary (stack, package manager, deps, warnings/hints) plus raw JSON. Contributions welcome (new adapters, stack rules, examples).
+**v0.1.2** — Agent Skill + CLI + MCP server. `doctor` prints a human-readable summary plus raw JSON. MCP tools: `get_rig_profile`, `detect_project`, `recommend_stack`. Contributions welcome (new adapters, stack rules, examples).
 
 ## Türkçe (kısa)
 

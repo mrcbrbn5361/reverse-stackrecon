@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reverse-stackrecon"
-version = "0.1.1"
+version = "0.1.2"
 description = "Reverse-engineer your rig and project constraints to recommend the right stack. Agent Skill + installer."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -20,4 +20,5 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
 

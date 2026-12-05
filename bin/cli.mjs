@@ -19,6 +19,7 @@ Usage:
   reverse-stackrecon list-supported-tools
   reverse-stackrecon doctor [--project <path>]
   reverse-stackrecon install [--auto] [--dry-run] [--global] [--project <path>] [--tool <id,...>] [--apply] [--yes]
+  reverse-stackrecon mcp
 
 Safety:
   - install defaults to DRY-RUN (no changes).
@@ -216,4 +217,5 @@ if (!cmd || args.help || cmd === 'help') usage();
 else if (cmd === 'list-supported-tools') listTools();
 else if (cmd === 'doctor') runDoctor(args.project);
 else if (cmd === 'install') await planInstall(args);
+else if (cmd === 'mcp') await import('./mcp.mjs');
 else { console.error(`Unknown command: ${cmd}`); usage(); process.exit(1); }
